@@ -1,54 +1,94 @@
-[English](README.md) | [简体中文](README.zh-CN.md) | [Personal Website](https://zhirai.cloud)
-
 # AI Short Drama Agent
 
-A DeepSeek Harness plugin that packages six runtime agents, their orchestration and creative-stage conventions for short-drama production.
+A short-drama crew inside Harness: director, writer, artist, voice, music and editor presets.
 
-**Status:** development snapshot · **Latest release:** none yet (install from this repository)
+<p>
+  <a href="https://zhirai.cloud/#work/ai-short-drama-agent"><img src="https://img.shields.io/badge/project-zhirai.cloud-0b7285" alt="project"></a>
+  <img src="https://img.shields.io/badge/license-MIT-868e96" alt="license">
+  <img src="https://img.shields.io/badge/access-free-1971c2" alt="access">
+</p>
 
-## Contents
-- Six agent presets: director, writer, artist, voice actor, music composer and editor
-- Director orchestration and named delegation tools
-- Architecture notes, prompt assets and per-role skills
-- No model/provider declaration; the Harness selects the active model
+> Project page: https://zhirai.cloud/#work/ai-short-drama-agent · [Releases](https://github.com/zhirai-tech/ai-short-drama-agent/releases) · [中文文档](README.zh-CN.md)
 
-## Install (local bundle)
+Short-drama production split into six roles and shipped as DeepSeek Harness agent presets: the director breaks work down and delegates, the other five each own one stage.
 
-1. Clone this repository.
-2. In DeepSeek Harness, open **Plugins → Install bundle** and select the repository directory, or use the plugin manager's local-bundle installation flow described in the [Chinese README](README.zh-CN.md#三安装).
-3. Restart/reload the profile if Harness asks you to.
+In the current snapshot only the director-to-writer channel is open. The other delegation tools are intentionally paused, but every role still works as a standalone preset.
 
-This repository is not published as a premium marketplace release. Installation and behaviour described here are for the current public snapshot.
+## Features
 
-## Current limitations
-- The director currently has only the **writer** delegation channel enabled. The artist, voice actor, music composer and editor delegation tools are intentionally paused in this snapshot; those roles remain selectable as separate agent presets.
-- No npm package or versioned GitHub release is published yet.
-- Real model access is provided by the user's DeepSeek Harness configuration; this plugin does not bundle credentials or call a private service.
+- Six role presets: director, writer, artist, voice actor, composer, editor
+- Director orchestration with named delegation tools
+- Each role ships with its own skills, prompts and production rules
+- Declares no model or provider; uses whatever Harness is configured with
 
-## Verify
+## Requirements
 
-The Chinese README documents the bundle validation scripts:
+| Item | Requirement |
+| --- | --- |
+| Platforms | DeepSeek Harness |
+| Stack | DeepSeek Harness / JavaScript |
+| Runtime | DeepSeek Harness (install as a local bundle) |
+| Model | Provided by the existing Harness configuration; no credentials or quota sold |
+| Distribution | No npm package and no versioned release yet |
 
-```bash
-node scripts/validate-bundle.mjs "<Harness node_modules directory>"
-node scripts/compare-with-shipped.mjs
-node scripts/verify-standalone.mjs
-```
+## Install
 
-These validations depend on a local DeepSeek Harness installation; no pass result is claimed for this README update.
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/zhirai-tech/ai-short-drama-agent
+   ```
+
+2. **Install the bundle in Harness** — Open Plugins → Install bundle and pick this directory.
+
+3. **Reload the profile** — Restart once when Harness asks.
+
+4. **Verify (optional)** — The three validation scripts need a local Harness install.
+
+   ```bash
+   node scripts/validate-bundle.mjs "<Harness node_modules>"
+   node scripts/compare-with-shipped.mjs
+   node scripts/verify-standalone.mjs
+   ```
+
+## Usage
+
+- Runs on: DeepSeek Harness
+- The three validation scripts need a local Harness install.
+
+## FAQ
+
+**Q: Why can only the writer be delegated to?**
+
+Delegation for artist, voice, composer and editor is deliberately paused in this snapshot so half-finished stages cannot run loose. They still work when selected directly.
+
+**Q: Is there an npm package or official version?**
+
+No. Install it as a local bundle from the repository.
+
+## Changelog
+
+| Version | Date |
+| --- | --- |
+| — | 2026-12-21 |
+| — | 2026-12-05 |
+
+Full history and assets: [Releases](https://github.com/zhirai-tech/ai-short-drama-agent/releases).
+
+## Known issues
+
+- Only the director → writer delegation path is open; the other roles must be invoked directly.
+- No npm package and no versioned releases yet.
 
 ## License
-MIT License; retain LICENSE and NOTICE. Third-party components remain under their own licenses.
 
----
+MIT — see [LICENSE](LICENSE).
 
 ## Author & Contact
 
-**ZHIRAI · 智睿科技 · 独立开发者**
+ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#works)
 
-- Personal website: [zhirai.cloud](https://zhirai.cloud)
-- GitHub: [github.com/zhirai-tech](https://github.com/zhirai-tech)
-- Technical support: [xtang3125@gmail.com](mailto:xtang3125@gmail.com)
-- Business / cooperation: [zhirai@zhirai.cloud](mailto:zhirai@zhirai.cloud)
-- Slogan: *Build Ideas Into Reality / 把想法变成现实*
-- Copyright: © 2026 ZHIRAI. All Rights Reserved.
+## More documentation
+
+- [AGENT-ARCHITECTURE.md](AGENT-ARCHITECTURE.md)
+- [agents/zhirai-director/SKILL.md](agents/zhirai-director/SKILL.md)
