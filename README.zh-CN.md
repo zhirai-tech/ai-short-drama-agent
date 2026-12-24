@@ -90,5 +90,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## 更多文档
 
+- [STANDARD.md](STANDARD.md)
 - [AGENT-ARCHITECTURE.md](AGENT-ARCHITECTURE.md)
 - [agents/zhirai-director/SKILL.md](agents/zhirai-director/SKILL.md)
