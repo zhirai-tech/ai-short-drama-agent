@@ -1,0 +1,166 @@
+{
+  "schema": "zhirai.work/1",
+  "slug": "ai-short-drama-agent",
+  "order": 4,
+  "name": {
+    "zh": "AI 短剧 Agent",
+    "en": "AI Short Drama Agent"
+  },
+  "category": {
+    "zh": "应用",
+    "en": "App"
+  },
+  "version": "",
+  "status": "maintained",
+  "license": "MIT",
+  "tagline": {
+    "zh": "Harness 里的短剧剧组：导演、编剧、美术、配音、配乐、剪辑六个预设。",
+    "en": "A short-drama crew inside Harness: director, writer, artist, voice, music and editor presets."
+  },
+  "intro": {
+    "zh": [
+      "把短剧生产拆成六个角色，做成 DeepSeek Harness 的预设 agent：导演负责拆活派活，其余五个各管一段。",
+      "当前快照里只开了导演→编剧的委派通道，其他几个角色的派活工具是故意暂停的，但每个角色仍然可以作为独立预设直接调用。"
+    ],
+    "en": [
+      "Short-drama production split into six roles and shipped as DeepSeek Harness agent presets: the director breaks work down and delegates, the other five each own one stage.",
+      "In the current snapshot only the director-to-writer channel is open. The other delegation tools are intentionally paused, but every role still works as a standalone preset."
+    ]
+  },
+  "features": {
+    "zh": [
+      "六个角色预设：导演、编剧、美术、配音、配乐、剪辑",
+      "导演编排与具名委派工具",
+      "每个角色自带技能、提示词和创作规范",
+      "不声明模型与供应商，用 Harness 当前选的模型"
+    ],
+    "en": [
+      "Six role presets: director, writer, artist, voice actor, composer, editor",
+      "Director orchestration with named delegation tools",
+      "Each role ships with its own skills, prompts and production rules",
+      "Declares no model or provider; uses whatever Harness is configured with"
+    ]
+  },
+  "requirements": {
+    "zh": [
+      [
+        "运行环境",
+        "DeepSeek Harness（用本地 bundle 安装）"
+      ],
+      [
+        "模型",
+        "由 Harness 现有配置提供，插件不带凭证、不贩卖额度"
+      ],
+      [
+        "发布方式",
+        "暂无 npm 包，也没有版本化 Release"
+      ]
+    ],
+    "en": [
+      [
+        "Runtime",
+        "DeepSeek Harness (install as a local bundle)"
+      ],
+      [
+        "Model",
+        "Provided by the existing Harness configuration; no credentials or quota sold"
+      ],
+      [
+        "Distribution",
+        "No npm package and no versioned release yet"
+      ]
+    ]
+  },
+  "install": {
+    "zh": [
+      {
+        "t": "克隆仓库",
+        "cmd": "git clone https://github.com/zhirai-tech/ai-short-drama-agent"
+      },
+      {
+        "t": "在 Harness 里装 bundle",
+        "d": "打开 插件 → 安装 bundle，选中这个仓库目录。"
+      },
+      {
+        "t": "重载 profile",
+        "d": "Harness 提示要重启就重启一次。"
+      },
+      {
+        "t": "校验（可选）",
+        "d": "三条校验脚本依赖本地 Harness 安装。",
+        "cmd": "node scripts/validate-bundle.mjs \"<Harness node_modules 目录>\"\nnode scripts/compare-with-shipped.mjs\nnode scripts/verify-standalone.mjs"
+      }
+    ],
+    "en": [
+      {
+        "t": "Clone the repository",
+        "cmd": "git clone https://github.com/zhirai-tech/ai-short-drama-agent"
+      },
+      {
+        "t": "Install the bundle in Harness",
+        "d": "Open Plugins → Install bundle and pick this directory."
+      },
+      {
+        "t": "Reload the profile",
+        "d": "Restart once when Harness asks."
+      },
+      {
+        "t": "Verify (optional)",
+        "d": "The three validation scripts need a local Harness install.",
+        "cmd": "node scripts/validate-bundle.mjs \"<Harness node_modules>\"\nnode scripts/compare-with-shipped.mjs\nnode scripts/verify-standalone.mjs"
+      }
+    ]
+  },
+  "faq": {
+    "zh": [
+      {
+        "q": "为什么只有编剧能被导演派活？",
+        "a": "当前快照里美术、配音、配乐、剪辑的委派工具是刻意暂停的，避免半成品乱跑。这几个角色仍然可以单独选出来当预设用。"
+      },
+      {
+        "q": "有 npm 包或正式版本吗？",
+        "a": "没有。只能从仓库装本地 bundle。"
+      }
+    ],
+    "en": [
+      {
+        "q": "Why can only the writer be delegated to?",
+        "a": "Delegation for artist, voice, composer and editor is deliberately paused in this snapshot so half-finished stages cannot run loose. They still work when selected directly."
+      },
+      {
+        "q": "Is there an npm package or official version?",
+        "a": "No. Install it as a local bundle from the repository."
+      }
+    ]
+  },
+  "updates": [
+    {
+      "date": "2026-12-21",
+      "version": "",
+      "title": "打通导演到编剧的委派通道",
+      "items": [
+        "导演可以拆活派给编剧，其余角色仍是暂停状态",
+        "每个角色依然能单独选出来当预设用"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "version": "",
+      "title": "六个角色预设收成一个 bundle",
+      "items": [
+        "导演、编剧、美术、配音、配乐、剪辑",
+        "各自带技能、提示词和创作规范"
+      ]
+    }
+  ],
+  "media": {
+    "cover": "",
+    "screenshots": []
+  },
+  "links": {
+    "repo": "https://github.com/zhirai-tech/ai-short-drama-agent",
+    "site": "https://zhirai.cloud/#work/ai-short-drama-agent",
+    "releases": "https://github.com/zhirai-tech/ai-short-drama-agent/releases"
+  },
+  "updatedAt": "2026-12-21"
+}
