@@ -12,6 +12,7 @@
   },
   "version": "",
   "status": "maintained",
+  "access": "free",
   "license": "MIT",
   "tagline": {
     "zh": "Harness 里的短剧剧组：导演、编剧、美术、配音、配乐、剪辑六个预设。",
@@ -133,6 +134,10 @@
       }
     ]
   },
+  "knownIssues": [
+    "只有导演→编剧的派活通道开放，其余角色需单独调用",
+    "没有 npm 包和正式版本"
+  ],
   "updates": [
     {
       "date": "2026-12-21",
@@ -153,6 +158,13 @@
       ]
     }
   ],
+  "platforms": [
+    "DeepSeek Harness"
+  ],
+  "stack": [
+    "DeepSeek Harness",
+    "JavaScript"
+  ],
   "media": {
     "cover": "",
     "screenshots": []
@@ -160,7 +172,8 @@
   "links": {
     "repo": "https://github.com/zhirai-tech/ai-short-drama-agent",
     "site": "https://zhirai.cloud/#work/ai-short-drama-agent",
-    "releases": "https://github.com/zhirai-tech/ai-short-drama-agent/releases"
+    "releases": "https://github.com/zhirai-tech/ai-short-drama-agent/releases",
+    "download": ""
   },
   "updatedAt": "2026-12-21"
 }
